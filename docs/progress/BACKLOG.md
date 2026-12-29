@@ -2,6 +2,10 @@
 
 Open work for shyamenk.space, in priority order. Each task gets a GitHub issue and a `type/issue-number-slug` branch when picked up.
 
+## Growth
+
+The 30-day growth plan (visitors, newsletter, first digital products) is tracked in [docs/growth/](../growth/README.md), one file per milestone.
+
 ## Verify
 
 ### T1 · Check the contact email in Gmail · Priority: High · Done (#39, confirmed by owner 2026-10-19)

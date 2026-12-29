@@ -6,6 +6,8 @@ All notable changes to shyamenk.space. Format follows [Keep a Changelog](https:/
 
 ### Added
 
+- `robots.txt`, `sitemap.xml` (pages, posts, projects, tags) and an RSS feed at `/feed.xml`, with canonical URLs on every page and BlogPosting/WebSite JSON-LD (#57).
+- Growth plan and 30-day milestones in `docs/growth/` (#61).
 - Observability series, three linked posts: "Monitoring vs Observability", "Logs, Metrics and Traces" and "What Is OpenTelemetry", with placeholder covers (#53).
 
 ### Changed
