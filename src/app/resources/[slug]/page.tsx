@@ -20,8 +20,6 @@ export async function generateMetadata({ params }: PageProps<"/resources/[slug]"
   return {
     title: resource.title,
     description: resource.excerpt,
-    // Subscriber-only: reachable by link, kept out of search and the sitemap.
-    robots: { index: false, follow: true },
     alternates: { canonical: `/resources/${slug}` },
   };
 }
@@ -35,7 +33,13 @@ export default async function ResourcePage({ params }: PageProps<"/resources/[sl
 
   return (
     <main>
-      <PageHeader eyebrow={`Free resource · Updated ${formatDate(meta.updated)}`} title={meta.title} intro={meta.excerpt} long />
+      <PageHeader
+        back={{ label: "All resources", href: "/resources" }}
+        eyebrow={`Free resource · Updated ${formatDate(meta.updated)}`}
+        title={meta.title}
+        intro={meta.excerpt}
+        long
+      />
       <HeaderActions label="Actions">
         <PrintButton />
         <Link href="/contact" className="chip rounded-full border border-white/15 px-4 py-1.5 text-sm text-bone/75 print:hidden">

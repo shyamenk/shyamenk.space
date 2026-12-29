@@ -122,15 +122,17 @@ type CtaLink = { label: string; href: string };
 export type ResourceCta = { title: string; body: string; waitlist?: Source; secondary?: CtaLink };
 export type ResourceMeta = { slug: string; title: string; excerpt: string; updated: string; cta?: ResourceCta };
 
-/** Free downloads (lead magnets). Not listed anywhere public: linked from emails and CTAs only. */
+/** Free resources (checklists, guides): public and indexed; each can end with a waitlist CTA. Newest first. */
 export function getResources(): ResourceMeta[] {
-  return readCollection("resources").map(({ fileSlug, data }) => ({
-    slug: fileSlug,
-    title: data.title,
-    excerpt: data.excerpt,
-    updated: String(data.updated),
-    cta: data.cta,
-  }));
+  return readCollection("resources")
+    .map(({ fileSlug, data }) => ({
+      slug: fileSlug,
+      title: data.title,
+      excerpt: data.excerpt,
+      updated: String(data.updated),
+      cta: data.cta,
+    }))
+    .sort((a, b) => b.updated.localeCompare(a.updated));
 }
 
 export async function getResource(slug: string) {

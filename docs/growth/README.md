@@ -9,7 +9,7 @@ Legend: ✅ done · ⏳ in progress · ⬜ not started · ❌ dropped
 | [M01](milestones/M01-seo-foundation.md)               | SEO foundation: sitemap, robots, RSS, canonical, JSON-LD            | 1    | 12-29  | ✅ 2026-12-29 | #57 / #58 |
 | [M02](milestones/M02-analytics-and-search-console.md) | Analytics (Cloudflare) + Search Console baseline                    | 1    | 12-31  | ⏳            | #59 / #60 |
 | [M03](milestones/M03-lead-magnet.md)                  | Lead magnet: AWS Cost Cut Checklist                                 | 1    | 01-02  | ⬜            | —         |
-| [M04](milestones/M04-newsletter-signup.md)            | Newsletter signup on Resend + welcome email                         | 1    | 01-04  | ⬜            | —         |
+| [M04](milestones/M04-newsletter-signup.md)            | Newsletter signup on Resend + welcome email                         | 1    | 01-04  | ⏳ started    | #67       |
 | [M05](milestones/M05-products-page.md)                | /products page + waitlist + in-post CTAs                            | 2    | 01-07  | ⬜            | —         |
 | [M06](milestones/M06-distribution.md)                 | Distribution sprint (cross-posts, LinkedIn, newsletters, Reddit/HN) | 2    | 01-11  | ⬜            | —         |
 | [M07](milestones/M07-flagship-post.md)                | Flagship post: the 51% compute cut                                  | 3    | 01-14  | ⬜            | —         |

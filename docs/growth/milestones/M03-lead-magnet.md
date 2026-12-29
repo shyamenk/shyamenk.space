@@ -1,6 +1,6 @@
 # M03 · Lead magnet: AWS Cost Cut Checklist
 
-**Status:** ⏳ Code done, waiting for owner review · **Week:** 1 (target 2027-01-02) · **Issue/PR:** #64, #67
+**Status:** ⏳ Code done, waiting for owner review · **Week:** 1 (target 2027-01-02) · **Issue/PR:** #64, #67, #69
 
 ## Goal
 
@@ -10,11 +10,12 @@ A free, useful checklist worth giving an email for. It has to exist before M04 c
 
 - [x] Draft the checklist (12 checks): spend breakdown, budgets + anomaly detection, Graviton, Fargate Spot + SIGTERM, right-sizing, NAT Gateway, non-prod schedules, log retention, idle resources, S3 lifecycle, secrets/config clean-up, Savings Plans + weekly review (CostPulse)
 - [x] Each check: what to look at, the AWS CLI command, typical saving, risk
-- [x] Subscriber-only page `/resources/aws-cost-checklist` (`noindex`, not in the sitemap); content in `content/resources/`
+- [x] Page `/resources/aws-cost-checklist`; content in `content/resources/`
+- [x] Public `/resources` index, **Resources** in the nav and footer, resources in the sitemap and indexable (#69). Changed from subscriber-only: a hidden page gets no visitors, and the waitlist form now does the email capture
 - [x] Print-friendly **Save as PDF** (light theme, wrapped code, no site chrome)
 - [x] No client-identifying details (only figures already public on the site/LinkedIn)
 - [x] Call-to-action card at the end: inline waitlist form (source `aws-audit-kit`) + "Or book a cost audit" → /contact, set in frontmatter `cta` (#67)
-- [x] Integration tests: 200 for resources, 404 for unknown slugs, `noindex` and not in the sitemap
+- [x] Integration tests: 200 for resources, 404 for unknown slugs, listed on /resources, in the sitemap, linked from the nav
 
 ## Owner
 
@@ -23,7 +24,7 @@ A free, useful checklist worth giving an email for. It has to exist before M04 c
 
 ## Acceptance criteria
 
-- [x] Page renders, is `noindex`, and isn't in the sitemap
+- [x] Page renders, is linked from /resources and the nav, and is in the sitemap
 - [x] Save as PDF gives a clean document (checked in headless Chrome: 9 pages)
 - [ ] Owner approved
 

@@ -11,7 +11,7 @@ Window: **2026-12-29 → 2027-01-28** (30 days). Progress lives in [README.md](R
 ## Strategy
 
 ```
-post / LinkedIn / Reddit  ──►  shyamenk.space post  ──►  free checklist (email)  ──►  $19–79 kit  /  paid audit
+post / LinkedIn / Reddit / search  ──►  post or /resources checklist  ──►  waitlist / newsletter (email)  ──►  $19–79 kit  /  paid audit
         (reach)                     (trust)                  (permission)                (revenue)
 ```
 

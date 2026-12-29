@@ -18,6 +18,7 @@ export const nav = [
   { label: "Projects", href: "/projects" },
   { label: "Experience", href: "/#timeline" },
   { label: "Blog", href: "/blog" },
+  { label: "Resources", href: "/resources" },
   { label: "About", href: "/about" },
   { label: "Contact", href: "/contact" },
 ];
