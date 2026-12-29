@@ -68,6 +68,17 @@ describe("HTTP status codes in production", () => {
     }
   });
 
+  it("renders each resource's call to action as a real form and links, not a self-linking heading", async () => {
+    for (const { slug, cta } of getResources()) {
+      if (!cta) continue;
+      const html = await (await fetch(`${BASE}/resources/${slug}`)).text();
+      const hrefs = [...html.matchAll(/href="([^"]+)"/g)].map((m) => m[1].replace(/&amp;/g, "&"));
+      if (cta.waitlist) expect(html).toContain(`name="source" value="${cta.waitlist}"`);
+      if (cta.secondary) expect(hrefs).toContain(cta.secondary.href);
+      expect(html).not.toContain('href="#want-the-scripts"');
+    }
+  });
+
   it("still redirects a retired post with 308", async () => {
     expect(await status("/blog/webpack")).toBe(308);
   });

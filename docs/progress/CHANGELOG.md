@@ -4,6 +4,10 @@ All notable changes to shyamenk.space. Format follows [Keep a Changelog](https:/
 
 ## [Unreleased]
 
+### Fixed
+
+- The checklist's "Want the scripts?" ending looked clickable but did nothing: it was a self-linking heading, and a mailto link does nothing without a default mail app. It's now an inline waitlist form (`subscribe` Server Action: honeypot, minimum fill time, Resend notification to the owner, optional Resend audience) plus a "Book a cost audit" link (#67).
+
 ### Added
 
 - `robots.txt`, `sitemap.xml` (pages, posts, projects, tags) and an RSS feed at `/feed.xml`, with canonical URLs on every page and BlogPosting/WebSite JSON-LD (#57).
