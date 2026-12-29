@@ -1,21 +1,9 @@
 import Link from "next/link";
+import { WaitlistForm } from "@/components/waitlist-form";
 import type { ResourceCta } from "@/lib/content";
 
-// Real buttons for the end of a resource. Markdown headings get self-links from rehype-autolink-headings, so a CTA
-// written in Markdown looks clickable but goes nowhere.
-function CtaLink({ href, className, children }: { href: string; className: string; children: string }) {
-  // mailto: and external links are plain anchors; internal paths use client-side navigation.
-  return href.startsWith("/") ? (
-    <Link href={href} className={className}>
-      {children}
-    </Link>
-  ) : (
-    <a href={href} className={className}>
-      {children}
-    </a>
-  );
-}
-
+// The ending for a resource, as real controls. Markdown headings get self-links from rehype-autolink-headings,
+// so a CTA written in Markdown looks clickable but goes nowhere.
 export function CtaCard({ cta }: { cta: ResourceCta }) {
   return (
     <aside aria-labelledby="cta-title" className="reveal mt-16 rounded-[28px] border border-white/10 bg-void p-6 sm:p-10 print:hidden">
@@ -23,19 +11,18 @@ export function CtaCard({ cta }: { cta: ResourceCta }) {
         {cta.title}
       </h2>
       <p className="mt-4 max-w-[60ch] text-bone/80">{cta.body}</p>
-      <div className="mt-8 flex flex-wrap items-center gap-3">
-        <CtaLink href={cta.primary.href} className="ember-btn inline-block rounded-full bg-void px-7 py-3 text-sm">
-          {cta.primary.label}
-        </CtaLink>
-        {cta.secondary && (
-          <CtaLink
-            href={cta.secondary.href}
-            className="chip inline-block rounded-full border border-white/15 px-5 py-2.5 text-sm text-bone/75 hover:text-lava"
-          >
-            {cta.secondary.label}
-          </CtaLink>
-        )}
-      </div>
+      {cta.waitlist && (
+        <div className="mt-8">
+          <WaitlistForm source={cta.waitlist} />
+        </div>
+      )}
+      {cta.secondary && (
+        <p className="mt-4 text-sm text-bone/60">
+          <Link href={cta.secondary.href} className="text-lava underline-offset-4 hover:underline">
+            {cta.secondary.label} →
+          </Link>
+        </p>
+      )}
     </aside>
   );
 }

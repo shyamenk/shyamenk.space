@@ -4,10 +4,8 @@ excerpt: "The 12 checks behind a ~51% cheaper compute bill and a ~70% cheaper st
 updated: "2026-12-29"
 cta:
   title: "Want the scripts?"
-  body: "I'm packaging these checks, the scripts and an audit report template into the AWS Cost & Secrets Audit Kit. Join the waitlist to hear first and get the early price."
-  primary:
-    label: "Join the waitlist"
-    href: "mailto:shyamenk@gmail.com?subject=Waitlist%3A%20AWS%20Cost%20%26%20Secrets%20Audit%20Kit&body=Add%20me%20to%20the%20waitlist%20for%20the%20AWS%20Cost%20%26%20Secrets%20Audit%20Kit."
+  body: "I'm packaging these checks, the scripts and an audit report template into the AWS Cost & Secrets Audit Kit. Leave your email to hear first and get the early price."
+  waitlist: "aws-audit-kit"
   secondary:
     label: "Or book a cost audit"
     href: "/contact"

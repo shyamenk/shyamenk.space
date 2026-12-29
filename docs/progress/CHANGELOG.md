@@ -6,7 +6,7 @@ All notable changes to shyamenk.space. Format follows [Keep a Changelog](https:/
 
 ### Fixed
 
-- The checklist's "Want the scripts?" ending looked clickable but did nothing (a self-linking heading). It's now a card with working "Join the waitlist" and "Book a cost audit" buttons (#67).
+- The checklist's "Want the scripts?" ending looked clickable but did nothing: it was a self-linking heading, and a mailto link does nothing without a default mail app. It's now an inline waitlist form (`subscribe` Server Action: honeypot, minimum fill time, Resend notification to the owner, optional Resend audience) plus a "Book a cost audit" link (#67).
 
 ### Added
 

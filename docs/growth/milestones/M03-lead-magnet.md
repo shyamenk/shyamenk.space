@@ -13,7 +13,7 @@ A free, useful checklist worth giving an email for. It has to exist before M04 c
 - [x] Subscriber-only page `/resources/aws-cost-checklist` (`noindex`, not in the sitemap); content in `content/resources/`
 - [x] Print-friendly **Save as PDF** (light theme, wrapped code, no site chrome)
 - [x] No client-identifying details (only figures already public on the site/LinkedIn)
-- [x] Call-to-action card at the end ("Join the waitlist" email link + "Or book a cost audit" → /contact), set in frontmatter `cta` (#67)
+- [x] Call-to-action card at the end: inline waitlist form (source `aws-audit-kit`) + "Or book a cost audit" → /contact, set in frontmatter `cta` (#67)
 - [x] Integration tests: 200 for resources, 404 for unknown slugs, `noindex` and not in the sitemap
 
 ## Owner

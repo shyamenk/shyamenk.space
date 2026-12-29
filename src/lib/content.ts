@@ -9,6 +9,7 @@ import remarkGfm from "remark-gfm";
 import remarkParse from "remark-parse";
 import remarkRehype from "remark-rehype";
 import { unified } from "unified";
+import type { Source } from "@/lib/subscribe";
 
 const contentDir = path.join(process.cwd(), "content");
 
@@ -117,7 +118,8 @@ export async function getProject(slug: string) {
 }
 
 type CtaLink = { label: string; href: string };
-export type ResourceCta = { title: string; body: string; primary: CtaLink; secondary?: CtaLink };
+/** `waitlist` names a signup source (see `sources` in lib/subscribe.ts); the card renders an inline email form for it. */
+export type ResourceCta = { title: string; body: string; waitlist?: Source; secondary?: CtaLink };
 export type ResourceMeta = { slug: string; title: string; excerpt: string; updated: string; cta?: ResourceCta };
 
 /** Free downloads (lead magnets). Not listed anywhere public: linked from emails and CTAs only. */
