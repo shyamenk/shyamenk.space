@@ -4,6 +4,10 @@ All notable changes to shyamenk.space. Format follows [Keep a Changelog](https:/
 
 ## [Unreleased]
 
+### Fixed
+
+- The checklist's "Want the scripts?" ending looked clickable but did nothing (a self-linking heading). It's now a card with working "Join the waitlist" and "Book a cost audit" buttons (#67).
+
 ### Added
 
 - `robots.txt`, `sitemap.xml` (pages, posts, projects, tags) and an RSS feed at `/feed.xml`, with canonical URLs on every page and BlogPosting/WebSite JSON-LD (#57).

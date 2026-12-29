@@ -1,6 +1,6 @@
 # M03 · Lead magnet: AWS Cost Cut Checklist
 
-**Status:** ⏳ Code done, waiting for owner review · **Week:** 1 (target 2027-01-02) · **Issue/PR:** #64
+**Status:** ⏳ Code done, waiting for owner review · **Week:** 1 (target 2027-01-02) · **Issue/PR:** #64, #67
 
 ## Goal
 
@@ -13,6 +13,7 @@ A free, useful checklist worth giving an email for. It has to exist before M04 c
 - [x] Subscriber-only page `/resources/aws-cost-checklist` (`noindex`, not in the sitemap); content in `content/resources/`
 - [x] Print-friendly **Save as PDF** (light theme, wrapped code, no site chrome)
 - [x] No client-identifying details (only figures already public on the site/LinkedIn)
+- [x] Call-to-action card at the end ("Join the waitlist" email link + "Or book a cost audit" → /contact), set in frontmatter `cta` (#67)
 - [x] Integration tests: 200 for resources, 404 for unknown slugs, `noindex` and not in the sitemap
 
 ## Owner

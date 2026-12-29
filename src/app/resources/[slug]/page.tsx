@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { CtaCard } from "@/components/cta-card";
 import { HeaderActions, PageHeader } from "@/components/page-header";
 import { PrintButton } from "@/components/print-button";
 import { formatDate, getResource, getResources } from "@/lib/content";
@@ -45,6 +46,7 @@ export default async function ResourcePage({ params }: PageProps<"/resources/[sl
       <article className="printable mx-auto max-w-3xl px-4 sm:px-6">
         {/* Trusted, build-time HTML rendered from this repo's own Markdown files. */}
         <div className="prose prose-lg prose-lava mt-12 max-w-none" dangerouslySetInnerHTML={{ __html: html }} />
+        {meta.cta && <CtaCard cta={meta.cta} />}
       </article>
     </main>
   );

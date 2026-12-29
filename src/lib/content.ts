@@ -116,7 +116,9 @@ export async function getProject(slug: string) {
   return { meta, html: await renderMarkdown(entry.content) };
 }
 
-export type ResourceMeta = { slug: string; title: string; excerpt: string; updated: string };
+type CtaLink = { label: string; href: string };
+export type ResourceCta = { title: string; body: string; primary: CtaLink; secondary?: CtaLink };
+export type ResourceMeta = { slug: string; title: string; excerpt: string; updated: string; cta?: ResourceCta };
 
 /** Free downloads (lead magnets). Not listed anywhere public: linked from emails and CTAs only. */
 export function getResources(): ResourceMeta[] {
@@ -125,6 +127,7 @@ export function getResources(): ResourceMeta[] {
     title: data.title,
     excerpt: data.excerpt,
     updated: String(data.updated),
+    cta: data.cta,
   }));
 }
 

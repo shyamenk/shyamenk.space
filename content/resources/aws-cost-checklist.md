@@ -2,6 +2,15 @@
 title: "AWS Cost Cut Checklist"
 excerpt: "The 12 checks behind a ~51% cheaper compute bill and a ~70% cheaper staging environment. What to look at, the command to run, what it usually saves, and what can go wrong."
 updated: "2026-12-29"
+cta:
+  title: "Want the scripts?"
+  body: "I'm packaging these checks, the scripts and an audit report template into the AWS Cost & Secrets Audit Kit. Join the waitlist to hear first and get the early price."
+  primary:
+    label: "Join the waitlist"
+    href: "mailto:shyamenk@gmail.com?subject=Waitlist%3A%20AWS%20Cost%20%26%20Secrets%20Audit%20Kit&body=Add%20me%20to%20the%20waitlist%20for%20the%20AWS%20Cost%20%26%20Secrets%20Audit%20Kit."
+  secondary:
+    label: "Or book a cost audit"
+    href: "/contact"
 ---
 
 I used these checks while moving a multi-tenant SaaS (9 microservices) from GCP to AWS. Compute came out about **51% cheaper** after moving to Graviton, and staging about **70% cheaper** with Fargate Spot and no NAT Gateway. Your numbers will differ, but the order of the checks works for most ECS, Lambda and RDS setups.
@@ -183,8 +192,3 @@ aws secretsmanager list-secrets --query 'length(SecretList)'
 
 **Risk:** over-committing. Start with 50–70% of your steady usage.
 
----
-
-### Want the scripts?
-
-I'm packaging these checks, the scripts and an audit report template into the **AWS Cost & Secrets Audit Kit**. Subscribers hear first, and get the early price.

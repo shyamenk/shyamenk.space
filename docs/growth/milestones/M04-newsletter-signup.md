@@ -11,6 +11,7 @@ Every post ends with a way to subscribe. Subscribers get the checklist straight 
 - [ ] `subscribe` server action: validation + honeypot + min-fill-time (same as the contact form), adds the contact to a Resend audience
 - [ ] Welcome email from `contact@shyamenk.space` with the checklist link (same branded template style)
 - [ ] `<NewsletterSignup />` at the end of every post, on `/blog`, and on the home Writing section
+- [ ] Switch the checklist's `cta.primary` (currently a waitlist email link) to the signup form
 - [ ] Unit tests for validation and the email template
 - [ ] README: `RESEND_AUDIENCE_ID`
 
