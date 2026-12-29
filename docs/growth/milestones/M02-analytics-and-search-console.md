@@ -8,15 +8,15 @@ Know where visitors come from and what they read, for free, and get a 7-day base
 
 ## Code
 
-- [ ] Cloudflare Web Analytics beacon in the root layout, loaded only when `NEXT_PUBLIC_CF_ANALYTICS_TOKEN` is set
-- [ ] README documents the env var
-- [ ] CHANGELOG entry
+- [x] Cloudflare Web Analytics beacon in the root layout, loaded only when `NEXT_PUBLIC_CF_ANALYTICS_TOKEN` is set
+- [x] README documents the env var
+- [x] CHANGELOG entry
 
 ## Owner
 
 - [ ] Cloudflare dashboard → Web Analytics → Add a site → `www.shyamenk.space` → copy the token
 - [ ] Vercel → Project → Settings → Environment Variables → `NEXT_PUBLIC_CF_ANALYTICS_TOKEN` (Production + Preview) → redeploy
-- [ ] Google Search Console: add the domain property (DNS TXT), submit `https://www.shyamenk.space/sitemap.xml`
+- [ ] Google Search Console: add the domain property (DNS TXT record in Hostinger), submit `https://www.shyamenk.space/sitemap.xml`
 - [ ] Bing Webmaster Tools: import from Search Console
 - [ ] Request indexing for the 3 observability posts
 

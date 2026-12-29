@@ -27,6 +27,14 @@ The contact form (`src/app/contact/actions.ts`) sends mail through [Resend](http
 
 Sending from `@shyamenk.space` needs the domain verified in Resend. The records live in Hostinger DNS: TXT `resend._domainkey` (DKIM), CNAMEs `send` and `rsend` (SPF / return path), and TXT `_dmarc`. Copy exact values from the Resend dashboard if they ever need re-adding.
 
+### Analytics
+
+[Cloudflare Web Analytics](https://www.cloudflare.com/web-analytics/) (free, cookieless; the domain stays on Hostinger DNS). The beacon loads only when the token is set, so local and preview builds without it send nothing.
+
+| Variable                         | Required | Purpose                                                                        |
+| -------------------------------- | -------- | ------------------------------------------------------------------------------ |
+| `NEXT_PUBLIC_CF_ANALYTICS_TOKEN` | No       | Site token from Cloudflare → Web Analytics → Add a site; inlined at build time |
+
 ## Routes
 
 | Route                           | Source                                                                                                                    |
