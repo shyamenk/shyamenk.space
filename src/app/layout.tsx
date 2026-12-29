@@ -1,9 +1,13 @@
 import type { Metadata } from "next";
+import Script from "next/script";
 import { Bebas_Neue, Orbitron, Outfit, Permanent_Marker } from "next/font/google";
 import { Interactions } from "@/components/interactions";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import "./globals.css";
+
+// Cloudflare Web Analytics: free, cookieless, no DNS change needed. The token is public (it ships in the page anyway).
+const cfAnalyticsToken = process.env.NEXT_PUBLIC_CF_ANALYTICS_TOKEN;
 
 const outfit = Outfit({ variable: "--font-outfit", subsets: ["latin"] });
 const bebasNeue = Bebas_Neue({ variable: "--font-bebas-neue", weight: "400", subsets: ["latin"] });
@@ -42,6 +46,13 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <div id="content">{children}</div>
         <SiteFooter />
         <Interactions />
+        {cfAnalyticsToken && (
+          <Script
+            src="https://static.cloudflareinsights.com/beacon.min.js"
+            data-cf-beacon={JSON.stringify({ token: cfAnalyticsToken })}
+            strategy="afterInteractive"
+          />
+        )}
       </body>
     </html>
   );
