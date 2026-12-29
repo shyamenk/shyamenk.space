@@ -10,9 +10,10 @@ All notable changes to shyamenk.space. Format follows [Keep a Changelog](https:/
 
 ### Added
 
+- Resources section: `/resources` index page, **Resources** in the nav and footer, resources in the sitemap. The AWS Cost Cut Checklist is now public and indexable instead of subscriber-only (#69).
 - `robots.txt`, `sitemap.xml` (pages, posts, projects, tags) and an RSS feed at `/feed.xml`, with canonical URLs on every page and BlogPosting/WebSite JSON-LD (#57).
 - Cloudflare Web Analytics beacon, loaded only when `NEXT_PUBLIC_CF_ANALYTICS_TOKEN` is set (#59).
-- Free subscriber-only resource "AWS Cost Cut Checklist" at `/resources/aws-cost-checklist` (noindex, not in the sitemap) with a print-friendly Save as PDF (#64).
+- Free subscriber-only resource "AWS Cost Cut Checklist" at `/resources/aws-cost-checklist` with a print-friendly Save as PDF (#64).
 - Growth plan and 30-day milestones in `docs/growth/` (#61).
 - Observability series, three linked posts: "Monitoring vs Observability", "Logs, Metrics and Traces" and "What Is OpenTelemetry", with placeholder covers (#53).
 

@@ -59,13 +59,21 @@ describe("HTTP status codes in production", () => {
     }
   });
 
-  it("keeps subscriber-only resources out of search and the sitemap", async () => {
+  it("lists every resource on /resources, in the sitemap, and lets search engines index it", async () => {
     const sitemap = await (await fetch(`${BASE}/sitemap.xml`)).text();
+    const index = await (await fetch(`${BASE}/resources`)).text();
+    expect(sitemap).toContain("https://www.shyamenk.space/resources</loc>");
     for (const { slug } of getResources()) {
       const html = await (await fetch(`${BASE}/resources/${slug}`)).text();
-      expect(html).toMatch(/<meta name="robots" content="noindex, follow"/);
-      expect(sitemap).not.toContain(`/resources/${slug}`);
+      expect(html).not.toContain("noindex");
+      expect(sitemap).toContain(`/resources/${slug}</loc>`);
+      expect(index).toContain(`href="/resources/${slug}"`);
     }
+  });
+
+  it("links Resources from the main navigation", async () => {
+    const home = await (await fetch(BASE)).text();
+    expect(home).toContain('href="/resources"');
   });
 
   it("renders each resource's call to action as a real form and links, not a self-linking heading", async () => {
