@@ -34,7 +34,7 @@ export type ProjectMeta = {
   featured: boolean;
 };
 
-function readCollection(collection: "blog" | "projects") {
+function readCollection(collection: "blog" | "projects" | "resources") {
   const dir = path.join(contentDir, collection);
   return fs
     .readdirSync(dir)
@@ -113,6 +113,25 @@ export async function getProject(slug: string) {
   const entry = readCollection("projects").find((e) => (e.data.slug ?? e.fileSlug) === slug);
   if (!entry) return null;
   const meta = getProjects().find((p) => p.slug === slug)!;
+  return { meta, html: await renderMarkdown(entry.content) };
+}
+
+export type ResourceMeta = { slug: string; title: string; excerpt: string; updated: string };
+
+/** Free downloads (lead magnets). Not listed anywhere public: linked from emails and CTAs only. */
+export function getResources(): ResourceMeta[] {
+  return readCollection("resources").map(({ fileSlug, data }) => ({
+    slug: fileSlug,
+    title: data.title,
+    excerpt: data.excerpt,
+    updated: String(data.updated),
+  }));
+}
+
+export async function getResource(slug: string) {
+  const entry = readCollection("resources").find((e) => e.fileSlug === slug);
+  if (!entry) return null;
+  const meta = getResources().find((r) => r.slug === slug)!;
   return { meta, html: await renderMarkdown(entry.content) };
 }
 

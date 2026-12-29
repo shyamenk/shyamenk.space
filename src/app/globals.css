@@ -322,3 +322,67 @@ details[open] .faq-arrow {
     transform: none;
   }
 }
+
+/* Print / Save as PDF: light page, no chrome, code that wraps instead of being cut off. */
+@media print {
+  html,
+  body {
+    background: #fff !important;
+    color: #111 !important;
+  }
+  body > header,
+  body > footer,
+  .skip-link {
+    display: none !important;
+  }
+  .lava-glow {
+    background: none !important;
+    border: 0 !important;
+    min-height: 0 !important;
+    height: auto !important;
+    padding: 0 !important;
+    overflow: visible !important;
+    color: #111 !important;
+  }
+  .lava-glow h1,
+  .lava-glow h1 *,
+  .lava-glow p {
+    display: block !important;
+    overflow: visible !important;
+    -webkit-line-clamp: unset !important;
+    max-width: none !important;
+  }
+  .lava-glow * {
+    color: #111 !important;
+  }
+  .word > span,
+  .fade,
+  .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    animation: none !important;
+  }
+  .prose-lava {
+    --tw-prose-body: #111;
+    --tw-prose-headings: #111;
+    --tw-prose-bold: #111;
+    --tw-prose-links: #b11226;
+    --tw-prose-code: #111;
+    --tw-prose-hr: #ccc;
+  }
+  .prose-lava pre {
+    background: #f4f4f4 !important;
+    border: 1px solid #ddd !important;
+    white-space: pre-wrap;
+    word-break: break-word;
+    break-inside: avoid;
+  }
+  .prose-lava pre code,
+  .prose-lava pre code * {
+    color: #111 !important;
+  }
+  .prose-lava h2,
+  .prose-lava h3 {
+    break-after: avoid;
+  }
+}

@@ -32,6 +32,13 @@ The 30-day growth plan (visitors, newsletter, first digital products) is tracked
 
 - [x] `/blog/does-not-exist` and `/projects/does-not-exist` return HTTP 404, not 200 + noindex
 
+### T6 · Upgrade Next.js for security advisories · Priority: High · Deferred by owner (#65)
+
+**Acceptance criteria:**
+
+- [ ] `next` and `eslint-config-next` on 16.5.3 or later; `npm audit --omit=dev` shows no Next.js advisories
+- [ ] Lint, tests and build pass; production smoke check of home, a post, /contact and /feed.xml
+
 ## Content (owner's call)
 
 ### T4 · Final copy and section order · Priority: Medium
