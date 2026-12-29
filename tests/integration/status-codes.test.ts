@@ -1,7 +1,7 @@
 import { type ChildProcess, spawn } from "node:child_process";
 import { existsSync } from "node:fs";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
-import { getPosts, getProjects, getTags } from "@/lib/content";
+import { getPosts, getProjects, getResources, getTags } from "@/lib/content";
 
 // The 200-instead-of-404 bug only shows up in a production build, so this runs against `next start`.
 const PORT = 3123;
@@ -35,7 +35,7 @@ afterAll(() => {
 });
 
 describe("HTTP status codes in production", () => {
-  it.each(["/blog/does-not-exist", "/projects/does-not-exist", "/blog/tags/does-not-exist"])(
+  it.each(["/blog/does-not-exist", "/projects/does-not-exist", "/blog/tags/does-not-exist", "/resources/does-not-exist"])(
     "returns 404 for unknown slug %s",
     async (path) => {
       expect(await status(path)).toBe(404);
@@ -52,9 +52,19 @@ describe("HTTP status codes in production", () => {
       ...getPosts().map((p) => `/blog/${p.slug}`),
       ...getProjects().map((p) => `/projects/${p.slug}`),
       ...getTags().map((t) => `/blog/tags/${t.slug}`),
+      ...getResources().map((r) => `/resources/${r.slug}`),
     ];
     for (const path of paths) {
       expect({ path, status: await status(path) }).toEqual({ path, status: 200 });
+    }
+  });
+
+  it("keeps subscriber-only resources out of search and the sitemap", async () => {
+    const sitemap = await (await fetch(`${BASE}/sitemap.xml`)).text();
+    for (const { slug } of getResources()) {
+      const html = await (await fetch(`${BASE}/resources/${slug}`)).text();
+      expect(html).toMatch(/<meta name="robots" content="noindex, follow"/);
+      expect(sitemap).not.toContain(`/resources/${slug}`);
     }
   });
 

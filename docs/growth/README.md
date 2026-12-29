@@ -17,6 +17,12 @@ Legend: ✅ done · ⏳ in progress · ⬜ not started · ❌ dropped
 | [M09](milestones/M09-build-product-1.md)              | Build + deliver Product 1                                           | 4    | 01-25  | ⬜            | —         |
 | [M10](milestones/M10-launch-and-review.md)            | Launch + 30-day review                                              | 4    | 01-28  | ⬜            | —         |
 
+## Pending (owner, deferred)
+
+- [ ] **M02 setup:** Cloudflare token → Vercel env `NEXT_PUBLIC_CF_ANALYTICS_TOKEN`; Google Search Console (TXT in Hostinger) + submit sitemap; Bing import. Steps in [M02](milestones/M02-analytics-and-search-console.md).
+- [ ] **Next.js security upgrade** 16.4.2 → 16.5.3 (#65, backlog T6). Do before M04 adds a public form.
+- [ ] **M03 review:** check the checklist facts.
+
 ## Scorecard (update weekly)
 
 | Week ending | Visitors | Subscribers | Pre-orders/sales | Revenue | Notes |
