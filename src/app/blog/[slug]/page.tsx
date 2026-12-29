@@ -4,6 +4,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { HeaderActions, PageHeader } from "@/components/page-header";
 import { formatDate, getPost, getPosts, tagSlug } from "@/lib/content";
+import { absoluteUrl, jsonLd, person } from "@/lib/seo";
 
 // Unknown slugs must render fully before responding; otherwise the fallback shell ships a 200 before notFound() runs.
 export const ensureStatic = "navigation";
@@ -19,7 +20,19 @@ export async function generateMetadata({ params }: PageProps<"/blog/[slug]">): P
   return {
     title: post.title,
     description: post.excerpt,
-    openGraph: { title: post.title, description: post.excerpt, images: [post.image], type: "article" },
+    alternates: {
+      canonical: `/blog/${slug}`,
+      types: { "application/rss+xml": [{ url: "/feed.xml", title: "Shyam Kumar · Blog" }] },
+    },
+    openGraph: {
+      title: post.title,
+      description: post.excerpt,
+      images: [post.image],
+      type: "article",
+      publishedTime: post.date,
+      tags: post.tags,
+    },
+    twitter: { card: "summary_large_image", title: post.title, description: post.excerpt, images: [post.image] },
   };
 }
 
@@ -34,8 +47,21 @@ export default async function PostPage({ params }: PageProps<"/blog/[slug]">) {
   const newer = posts[index - 1];
   const older = posts[index + 1];
 
+  const structuredData = {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    headline: meta.title,
+    description: meta.excerpt,
+    image: absoluteUrl(meta.image),
+    datePublished: meta.date,
+    url: absoluteUrl(`/blog/${slug}`),
+    keywords: meta.tags.join(", "),
+    author: person,
+  };
+
   return (
     <main>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(structuredData) }} />
       <PageHeader
         back={{ label: "All posts", href: "/blog" }}
         eyebrow={`${formatDate(meta.date)} · ${meta.readTime}`}
