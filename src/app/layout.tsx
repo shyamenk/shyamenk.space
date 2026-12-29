@@ -21,6 +21,11 @@ export const metadata: Metadata = {
     url: "https://www.shyamenk.space",
     images: ["/images/me.jpeg"],
   },
+  twitter: { card: "summary_large_image", creator: "@shyamenk07" },
+  alternates: {
+    canonical: "./",
+    types: { "application/rss+xml": [{ url: "/feed.xml", title: "Shyam Kumar · Blog" }] },
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
