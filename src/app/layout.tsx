@@ -1,3 +1,4 @@
+import { Analytics } from "@vercel/analytics/next";
 import type { Metadata } from "next";
 import { Bebas_Neue, Orbitron, Outfit, Permanent_Marker } from "next/font/google";
 import { Interactions } from "@/components/interactions";
@@ -42,6 +43,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <div id="content">{children}</div>
         <SiteFooter />
         <Interactions />
+        <Analytics />
       </body>
     </html>
   );
